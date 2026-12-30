@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Quote Calculator: Discount, Tax and Deposit</title>
+<meta name="description" content="Add your lines, discount, rush fee, tax and deposit. Get the total, the balance and the expiry date, and check a total you already wrote. Free, no sign-up.">
+<link rel="canonical" href="https://geniuschun-tools.github.io/quote-calculator/"><link rel="stylesheet" href="../style.css"></head><body>
+<header><a href="../">geniuschun tools</a><a href="../quote-calculator/">Quote calculator</a><a href="../guest-messages/">Guest messages</a></header>
+<main><h1>Quote calculator for freelancers</h1>
+<p class="lead">Fill in your lines and percentages. If you already wrote the quote, type its total at the bottom and see whether it matches.</p>
+<div class="item head" aria-hidden="true"><span class="d">Item</span><span>Quantity</span><span>Unit price</span></div><div id="items"></div><button type="button" class="plain" id="add">Add a line</button>
+<div class="grid"><div><label for="cur">Currency</label><select id="cur"><option>$</option><option>€</option><option>£</option></select></div>
+<div><label for="discount">Discount %</label><input id="discount" inputmode="decimal" value="0"></div>
+<div><label for="fee">Rush or extra fee %</label><input id="fee" inputmode="decimal" value="0"></div>
+<div><label for="tax">Tax %</label><input id="tax" inputmode="decimal" value="0"></div>
+<div><label for="deposit">Deposit %</label><input id="deposit" inputmode="decimal" value="50"></div>
+<div><label for="date">Quote date</label><input id="date" type="date"></div>
+<div><label for="days">Valid for (days)</label><input id="days" inputmode="numeric" value="14"></div></div>
+<div id="err" class="err" role="alert"></div>
+<table aria-label="Result"><tbody id="out"></tbody></table>
+<button type="button" id="copy">Copy as text</button> <span id="copied" class="note" role="status"></span>
+<h2>Check a total you already wrote</h2>
+<label for="mine">Total on your quote</label><input id="mine" inputmode="decimal" style="max-width:220px"><p id="match" role="status"></p>
+<h2>How it does the math</h2>
+<p>Quantity times unit price gives each line. The discount comes off the subtotal, the extra fee is worked out on what is left, and tax goes on after both. The deposit is a share of the final total. Every step is rounded to the cent.</p>
+<p>Some places and contracts use a different order, such as tax before a discount. Check which one applies to you. This page doesn't give tax advice.</p>
+<h2>Three mistakes to look for</h2>
+<p><strong>An old line total.</strong> You change a quantity from 3 to 4 and forget the line total. The subtotal, tax, total and deposit are now all wrong.</p>
+<p><strong>A deposit from an earlier version.</strong> The total changed, but the deposit is still half of last week's number.</p>
+<p><strong>An end date that doesn't fit.</strong> "Valid for 14 days" from March 3 ends on March 17.</p>
+<h2>If you use Claude Code</h2>
+<p><a href="https://github.com/geniuschun-tools/quote-math-checker">Quote Math Checker</a> is a free plugin that reads a finished quote file and lists what is wrong. The <a href="https://geniuschun.gumroad.com/l/quote-and-proposal-system">Quote and Proposal System</a> ($39) drafts the proposal from a client message and your own rate list.</p>
+<p class="note">Your numbers stay in this page. Nothing is sent or saved.</p></main>
+<footer>Made by geniuschun. <a href="https://github.com/geniuschun-tools">GitHub</a></footer>
+<script src="calc.js"></script><script>
+const $=i=>document.getElementById(i),Q=window.QuoteCalc,box=$('items');
+function add(d='',q='1',p=''){const r=document.createElement('div');r.className='item';
+r.innerHTML='<input class="d" aria-label="Item" placeholder="Item"><input class="q" aria-label="Quantity" inputmode="decimal"><input class="p" aria-label="Unit price" inputmode="decimal" placeholder="Unit price"><output></output><button type="button" aria-label="Remove line">×</button>';
+r.querySelector('.d').value=d;r.querySelector('.q').value=q;r.querySelector('.p').value=p;
+r.querySelector('button').onclick=()=>{r.remove();run()};box.append(r)}
+let last='';
+function run(){const rows=[...box.children],c=$('cur').value,m=v=>c+Q.money(v);
+const r=Q.calc({items:rows.map(x=>({qty:x.querySelector('.q').value,price:x.querySelector('.p').value})),discount:$('discount').value,fee:$('fee').value,tax:$('tax').value,deposit:$('deposit').value});
+rows.forEach((x,i)=>x.querySelector('output').textContent=m(r.lines[i]));$('err').textContent=r.errors.join(' ');
+const t=[['Subtotal',m(r.subtotal)]];if(r.discount)t.push(['Discount','-'+m(r.discount)]);if(r.fee)t.push(['Extra fee',m(r.fee)]);
+t.push(['Tax',m(r.tax)],['Total',m(r.total),1],['Deposit',m(r.deposit)],['Balance',m(r.balance)]);
+const e=Q.endDate($('date').value,$('days').value);if(e)t.push(['Valid until',e]);
+$('out').replaceChildren(...t.map(([a,b,s])=>{const tr=document.createElement('tr');if(s)tr.className='sum';for(const v of[a,b]){const td=document.createElement('td');td.textContent=v;tr.append(td)}return tr}));
+last=rows.map((x,i)=>(x.querySelector('.d').value||'Item '+(i+1))+': '+x.querySelector('.q').value+' x '+c+x.querySelector('.p').value+' = '+m(r.lines[i])).concat(t.map(x=>x[0]+': '+x[1])).join('\n');
+$('copy').disabled=!!r.errors.length;const v=$('mine').value.trim(),w=Q.cents(v);
+$('match').textContent=!v||r.errors.length?'':w===null?'Type the total as a number, such as 1950.75.':w===r.total?'It matches.':'It doesn\'t match. Your total is '+m(w>r.total?w-r.total:r.total-w)+(w>r.total?' too high.':' too low.')}
+add('Homepage design','1','450');add('Inner page design','4','180');
+const n=new Date();$('date').value=[n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-');
+$('add').onclick=()=>{add();run();box.lastChild.querySelector('.d').focus()};document.addEventListener('input',run);
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(last);$('copied').textContent='Copied.'}catch{$('copied').textContent='Copying was blocked. Select the table and copy it by hand.'}};run();
+</script></body></html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://geniuschun-tools.github.io/sitemap.xml

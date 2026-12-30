@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guest Message Templates for Short-Term Rental Hosts</title>
+<meta name="description" content="Eight guest message templates for vacation rental hosts: check-in, early check-in, late checkout, pets, parking and more. Fill in your details once and copy. Free, no sign-up.">
+<link rel="canonical" href="https://geniuschun-tools.github.io/guest-messages/"><link rel="stylesheet" href="../style.css"></head><body>
+<header><a href="../">geniuschun tools</a><a href="../quote-calculator/">Quote calculator</a><a href="../guest-messages/">Guest messages</a></header>
+<main><h1>Guest message templates for rental hosts</h1>
+<p class="lead">Fill in your place once. Every message below updates, ready to copy.</p>
+<div class="grid" id="f"></div>
+<div id="list"></div>
+<h2>Before you send</h2>
+<p>Check each time and fee against your listing. Guests will hold you to what the message says, even if the listing says something else.</p>
+<p>Send door codes only when the booking is confirmed and arrival is close. That's why no template here includes one.</p>
+<p>Don't promise an early check-in before you know who leaves that morning. The templates say when you'll confirm instead.</p>
+<h2>If you use Claude Code</h2>
+<p><a href="https://github.com/geniuschun-tools/guest-reply-checker">Guest Reply Checker</a> is a free plugin that compares a reply you wrote with your house rules. The <a href="https://geniuschun.gumroad.com/l/guest-reply-system">Guest Reply System</a> ($39) drafts replies from your property notes.</p>
+<p class="note">What you type stays in this page. Nothing is sent or saved.</p></main>
+<footer>Made by geniuschun. <a href="https://github.com/geniuschun-tools">GitHub</a></footer>
+<script>
+const F=[['guest','Guest name','Dana'],['host','Your name','Alex'],['place','Place name','Maple Street Loft'],['cin','Check-in from','4:00 PM'],['cout','Check-out by','11:00 AM'],['late','Late check-out until','1:00 PM'],['lateFee','Late check-out fee','$30'],['pet','Pet fee per stay','$40'],['park','Parking','one space behind the building'],['max','Maximum guests','4'],['quiet','Quiet hours from','10:00 PM']];
+const T=[['Booking confirmed',v=>`Hi ${v.guest},\n\nThank you for booking ${v.place}. Check-in is from ${v.cin} and check-out is by ${v.cout}. I'll send arrival details closer to the day.\n\nIs there anything you'd like to know before then?\n\n${v.host}`],
+['The day before arrival',v=>`Hi ${v.guest},\n\nSee you tomorrow at ${v.place}. You can check in from ${v.cin}. Parking: ${v.park}.\n\nAbout what time do you expect to arrive?\n\n${v.host}`],
+['Early check-in request',v=>`Hi ${v.guest},\n\nCheck-in is from ${v.cin}. Whether you can come in earlier depends on the cleaning that day, so I can't promise it yet. I'll let you know the morning you arrive.\n\n${v.host}`],
+['Late check-out request',v=>`Hi ${v.guest},\n\nCheck-out is by ${v.cout}. If nobody arrives that day, you can stay until ${v.late} for ${v.lateFee}. I'll check the calendar and confirm before you plan on it.\n\n${v.host}`],
+['Bringing a pet',v=>`Hi ${v.guest},\n\nThanks for asking first. The pet fee is ${v.pet} per stay. What kind of pet is it, and how big? I'll confirm once I know.\n\n${v.host}`],
+['More guests than allowed',v=>`Hi ${v.guest},\n\n${v.place} takes ${v.max} guests at most, so I can't add more people to this booking. If your group is larger, tell me soon and we can look at your options.\n\n${v.host}`],
+['Noise reminder',v=>`Hi ${v.guest},\n\nI hope you're enjoying your stay. A quick reminder that quiet hours start at ${v.quiet}. Could you keep the noise down after that? Thank you.\n\n${v.host}`],
+['Check-out day',v=>`Hi ${v.guest},\n\nThank you for staying at ${v.place}. Check-out is by ${v.cout} today. Please close the windows, lock the door and message me when you've left.\n\nSafe travels!\n\n${v.host}`]];
+const f=document.getElementById('f'),L=document.getElementById('list'),el=(t,x)=>Object.assign(document.createElement(t),x);
+for(const [k,l,d] of F){const b=el('div');b.append(el('label',{htmlFor:k,textContent:l}),el('input',{id:k,value:d}));f.append(b)}
+const P=T.map(([t])=>{const b=el('div',{className:'msg'}),p=el('p'),n=el('span',{className:'note'}),c=el('button',{type:'button',className:'plain',textContent:'Copy'});n.setAttribute('role','status');c.setAttribute('aria-label','Copy: '+t);
+c.onclick=async()=>{try{await navigator.clipboard.writeText(p.textContent);n.textContent=' Copied.'}catch{n.textContent=' Copying was blocked. Select the text and copy it by hand.'}setTimeout(()=>n.textContent='',4000)};
+b.append(el('h2',{textContent:t,style:'margin:0;font-size:19px'}),p,c,n);L.append(b);return p});
+const run=()=>{const v=Object.fromEntries(F.map(([k,l])=>[k,document.getElementById(k).value.trim()||'['+l.toLowerCase()+']']));T.forEach(([,g],i)=>P[i].textContent=g(v))};f.addEventListener('input',run);run();
+</script></body></html>
