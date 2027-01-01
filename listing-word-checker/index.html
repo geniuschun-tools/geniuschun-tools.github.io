@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real Estate Listing Word Checker (Free, No Sign-Up)</title>
+<meta name="description" content="Paste a real estate listing and see phrases about buyers, neighbors, safety, schools and claims that deserve a second look. Free, runs in your browser.">
+<link rel="canonical" href="https://geniuschun-tools.github.io/listing-word-checker/"><link rel="stylesheet" href="../style.css">
+<style>textarea{width:100%;min-height:190px;box-sizing:border-box;font:inherit;padding:12px;border:1px solid #9aa3b2;border-radius:8px}mark{background:#ffe2a8;color:inherit;padding:0 2px;border-radius:3px}#view{white-space:pre-wrap}#list li{margin-bottom:10px}</style></head><body>
+<header><a href="../">geniuschun tools</a><a href="../quote-calculator/">Quote calculator</a><a href="../guest-messages/">Guest messages</a></header>
+<main><h1>Listing word checker</h1>
+<p class="lead">Paste your listing. The checker marks phrases that deserve a second look and suggests what to write instead.</p>
+<label for="t">Your listing</label>
+<textarea id="t">Perfect for a young family! This 3-bedroom home sits on a safe street with great schools, within walking distance to the library. Fenced back yard, covered patio and a new furnace.</textarea>
+<p><button type="button" id="clear" class="plain">Clear the example</button></p>
+<h2 id="sum" role="status"></h2>
+<p id="view"></p><ul id="list"></ul>
+<h2>What it looks for</h2>
+<ul><li>Words about who should live in the home or who lives nearby</li><li>Opinions about safety and schools</li><li>"Walking distance" and similar phrases without a number</li><li>Promises about value, and updates that need a document</li></ul>
+<h2>What it can't do</h2>
+<p>It compares your text with a short list of phrases. It doesn't understand meaning, so it misses things and sometimes marks a harmless phrase. A clean result doesn't mean that a listing follows the law.</p>
+<p>US federal law, <a href="https://www.law.cornell.edu/uscode/text/42/3604">42 U.S.C. 3604(c)</a>, bans housing ads that show a preference based on race, color, religion, sex, handicap, familial status or national origin. States and cities can add more. Ask your broker when you're unsure.</p>
+<h2>Write the listing with AI</h2>
+<p><a href="https://geniuschun.gumroad.com/l/home-listing-system">The Agent's AI Listing Book</a> ($9, PDF) has a property sheet, 30 prompts for listings, posts and buyer questions, and a checker prompt that compares a listing with your facts.</p>
+<h2>More for agents</h2>
+<ul><li><a href="../listing-words-to-avoid/">Listing words to avoid, and what to write instead</a></li><li><a href="../listing-description-examples/">Real estate listing description examples</a></li><li><a href="../is-it-a-safe-area-reply/">How to answer "Is it a safe area?"</a></li><li><a href="../open-house-follow-up/">Open house invitation and follow-up messages</a></li></ul>
+<p class="note">Your text stays in this page. Nothing is sent or saved. General information, not legal advice.</p></main>
+<footer>Made by geniuschun with the help of AI. <a href="https://github.com/geniuschun-tools">GitHub</a></footer>
+<script src="check.js"></script><script>
+const $=i=>document.getElementById(i);
+function run(){const s=$('t').value,h=ListingCheck.check(s),v=$('view'),l=$('list');v.replaceChildren();l.replaceChildren();let p=0;
+for(const x of h){v.append(s.slice(p,x.start));const m=document.createElement('mark');m.textContent=x.text;v.append(m);p=x.end;
+const li=document.createElement('li'),b=document.createElement('strong');b.textContent='"'+x.text+'"';li.append(b,' ('+x.cat+'). '+x.tip);l.append(li)}
+if(h.length)v.append(s.slice(p));
+$('sum').textContent=!s.trim()?'Paste a listing to start.':h.length?h.length+(h.length===1?' phrase':' phrases')+' to look at':'No phrases from our list found. Read it once more yourself.'}
+$('t').addEventListener('input',run);$('clear').onclick=()=>{$('t').value='';run();$('t').focus()};run();
+</script></body></html>
