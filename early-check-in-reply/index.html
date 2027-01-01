@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Early Check-In Request: 4 Replies for Rental Hosts</title>
+<meta name="description" content="Four replies to an early check-in request for short-term rental hosts: maybe, yes, yes with a fee, and no with a place for the bags.">
+<link rel="canonical" href="https://geniuschun-tools.github.io/early-check-in-reply/"><link rel="stylesheet" href="../style.css"></head><body>
+<header><a href="../">geniuschun tools</a><a href="../quote-calculator/">Quote calculator</a><a href="../guest-messages/">Guest messages</a></header>
+<main><h1>How to answer an early check-in request</h1>
+<p class="lead">The safest first answer is "I'll tell you by this time". A quick yes can cost you when another guest leaves that morning.</p>
+<p>Copy a message and replace everything in [brackets].</p>
+<div class="msg"><h2 style="margin:0;font-size:19px">You don't know yet</h2><p>Hi [name],
+
+Check-in is from [time]. Another guest may be leaving that morning, so I can't promise earlier yet. I'll let you know by [time] on [day].
+
+[your name]</p><button type="button" class="plain" aria-label="Copy: You don't know yet">Copy</button><span class="note" role="status"></span></div>
+<div class="msg"><h2 style="margin:0;font-size:19px">Yes</h2><p>Hi [name],
+
+Good news, the place will be ready early. You can come in from [time] on [day]. Please don't arrive before that, because the cleaner will still be there.
+
+[your name]</p><button type="button" class="plain" aria-label="Copy: Yes">Copy</button><span class="note" role="status"></span></div>
+<div class="msg"><h2 style="margin:0;font-size:19px">Yes, with a fee</h2><p>Hi [name],
+
+You can check in from [time] for [fee]. If you'd like that, I'll send the request through the platform. The normal check-in time is [time], at no extra cost.
+
+[your name]</p><button type="button" class="plain" aria-label="Copy: Yes, with a fee">Copy</button><span class="note" role="status"></span></div>
+<div class="msg"><h2 style="margin:0;font-size:19px">No, but the bags are fine</h2><p>Hi [name],
+
+I can't offer an early check-in that day because another guest leaves in the morning. You're welcome to leave your bags with us from [time]. The place will be ready at [check-in time].
+
+[your name]</p><button type="button" class="plain" aria-label="Copy: No, but the bags are fine">Copy</button><span class="note" role="status"></span></div>
+<h2>Check these first</h2>
+<ul><li>Is there a check-out that morning?</li><li>How long does the cleaner need?</li><li>Does your listing already mention a fee?</li></ul>
+<h2>Leave these out</h2>
+<ul><li>"Should be fine". Guests read it as a yes</li><li>The door code, until you have confirmed the time</li><li>A fee your listing or the platform doesn't allow</li></ul>
+<h2>Write it with AI</h2>
+<p>Tell your AI chat your house rules first. Then paste this:</p>
+<div class="msg"><p>The guest asks to check in early: "[paste]". I can't confirm yet. Say when check-in starts and that I'll answer by [time]. Offer one idea for the waiting time without naming a business.</p><button type="button" class="plain" aria-label="Copy the AI prompt">Copy</button><span class="note" role="status"></span></div>
+<p>This prompt is from <a href="https://geniuschun.gumroad.com/l/guest-reply-system">The Host's AI Reply Book</a> ($9, PDF). The book has a house sheet, prompts for 30 guest situations and a checker that looks for promises you didn't mean to make.</p>
+<h2>More for hosts</h2>
+<ul><li><a href="../guest-messages/">Eight everyday guest messages to fill in</a></li><li><a href="../refund-request-reply/">How to reply when a guest asks for a refund</a></li><li><a href="../bad-review-response/">How to respond to a bad review</a></li><li><a href="../noise-complaint-message/">What to write to a guest about noise</a></li></ul>
+<p class="note">General examples, not legal advice. Platform rules and local law come first.</p></main>
+<footer>Made by geniuschun with the help of AI. <a href="https://github.com/geniuschun-tools">GitHub</a></footer>
+<script>for(const b of document.querySelectorAll('.msg button'))b.onclick=async()=>{const n=b.nextElementSibling;try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);n.textContent=' Copied.'}catch{n.textContent=' Copying was blocked. Select the text and copy it by hand.'}setTimeout(()=>n.textContent='',4000)}</script></body></html>
